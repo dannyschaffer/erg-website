@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JBLJHTSCV7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JBLJHTSCV7');
+    </script>
+    <title>Collecting Unpaid Rent with ResMan: Former Resident Balances | Elite Recovery Group</title>
+    <meta
+      name="description"
+      content="How ResMan handles balances after move-out: the Moveout Collections Module, write-offs, what the partner API supports, the export to send a collector, and posting recoveries gross."
+    >
+    <link rel="canonical" href="https://ergroupllc.com/blog/resman-unpaid-rent-collections">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Collecting Unpaid Rent with ResMan: Former Resident Balances">
+    <meta property="og:description" content="A ResMan guide for property managers: move-out close-out, the Moveout Collections Module and its limits, delinquency tools, partner API endpoints, the placement export and posting recoveries.">
+    <meta property="og:url" content="https://ergroupllc.com/blog/resman-unpaid-rent-collections">
+    <meta property="og:image" content="https://ergroupllc.com/assets/erg-logo-badge-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Collecting Unpaid Rent with ResMan">
+    <meta name="twitter:description" content="A ResMan guide for property managers: move-out close-out, the Moveout Collections Module and its limits, delinquency tools, partner API endpoints, the placement export and posting recoveries.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Open+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Collecting Unpaid Rent with ResMan: Former Resident Balances",
+  "description": "How ResMan handles balances after move-out: the Moveout Collections Module, write-offs, what the partner API supports, the export to send a collector, and posting recoveries gross.",
+  "image": "https://ergroupllc.com/assets/erg-logo-badge-512.png",
+  "author": {
+    "@type": "Person",
+    "name": "Shawn Juarez",
+    "jobTitle": "Managing Director, US Collections and Growth",
+    "url": "https://www.linkedin.com/in/shawn-juarez-21b418338",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Elite Recovery Group"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Elite Recovery Group",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ergroupllc.com/assets/erg-logo-badge-512.png"
+    }
+  },
+  "datePublished": "2026-11-19",
+  "dateModified": "2026-11-19",
+  "mainEntityOfPage": "https://ergroupllc.com/blog/resman-unpaid-rent-collections",
+  "wordCount": 1880,
+  "keywords": "ResMan unpaid rent, ResMan collections, ResMan former resident balance, ResMan Moveout Collections Module, ResMan write-off, ResMan partner API collections, ResMan payment plan, ResMan Flex, ResMan delinquency, Inhabit ResMan, ResMan export collection agency, post collection recoveries gross, multifamily property management software collections, ResMan Plano Texas, ResMan ReportsPro AI"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does ResMan have a built-in collection agency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. ResMan provides payment plan and ledger tools, and its marketplace lists outside debt collection partners. The collecting itself is done by the property or a third-party collector."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can ResMan recall an account from a collector automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not through any public endpoint. ResMan's API index lists no recall or status-update call, so recalls run through the collector's own process. Ask how it works before you place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a ResMan property place a balance without an integration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A collector can work from a standard export: the former resident ledger, the resident and lease detail, the write-off transaction and the final move-out statement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should a recovered payment post in ResMan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Post the full amount the former resident paid to their ledger, using the right payment category, and record the commission as a separate expense. If the collector remits net, use a clearing entry so both stay visible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ResMan report rent payments to the credit bureaus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We found no ResMan feature for credit bureau rent reporting in its 2024 to 2026 product pages or announcements. Reporting a placed balance happens through the collection agency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns ResMan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ResMan has been part of Inhabit since August 2021. Inhabit took a preferred equity investment from Blackstone Tactical Opportunities and Greater Sum Ventures in December 2024."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ResMan's AI help with collections?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. Its 2026 AI releases (Resident AI, ReportsPro AI and Invoice AI) cover resident questions, reporting and invoices. ReportsPro AI may speed up delinquency reports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should a ResMan balance go to a collector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Give residents who respond 30 to 60 days on a payment plan after the final statement, then place the rest. Recovery rates fall as balances age."
+      }
+    }
+  ]
+}
+    </script>
+    <style>
+      .tool-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+      .tool-chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .4rem .9rem; font: inherit; font-size: .95rem; cursor: pointer; }
+      .tool-chip[aria-pressed="true"] { background: var(--ink-black, #111); color: #fff; border-color: var(--ink-black, #111); }
+      .tool-field { display: grid; gap: .3rem; margin: 0 0 .9rem; font-weight: 600; }
+      .tool-field input, .tool-field select { font: inherit; font-weight: 400; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 8px; max-width: 22rem; }
+      .tool-out { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+      .tool-out p { margin: 0 0 .5rem; }
+      .tool-check label { display: flex; gap: .6rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid var(--line); }
+      .tool-check label:first-child { border-top: 0; }
+      .tool-check input { margin-top: 3px; }
+      .is-hidden { display: none; }
+      .expert-quote { margin: 2rem 0; padding: 1.25rem 1.5rem; border-left: 4px solid var(--orange, #e8590c); background: #faf8f5; border-radius: 0 12px 12px 0; }
+      .expert-quote blockquote { font-size: clamp(1.1rem, .5vw + 1rem, 1.3rem); }
+      .expert-quote figcaption { margin-top: .6rem; font-size: .95rem; color: #5b6573; }
+      @media (max-width: 640px) { .tool-field input, .tool-field select { max-width: 100%; } .expert-quote { padding: 1rem; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+
+    <header class="site-header">
+      <div class="phone-bar">
+        <div class="phone-bar-inner">
+          <span class="phone-bar-item"><svg class="pb-icon" viewBox="0 0 640 512" aria-hidden="true"><path fill="currentColor" d="M144 0a80 80 0 1 1 0 160 80 80 0 1 1 0-160zm368 0a80 80 0 1 1 0 160 80 80 0 1 1 0-160zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7-1.3 7.2-1.9 14.7-1.9 22.3 0 38.2 16.8 72.5 43.3 96H21.3C9.6 320 0 310.4 0 298.7zM405.3 320h-.7c26.6-23.5 43.3-57.8 43.3-96 0-7.6-.7-15-1.9-22.3 13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM224 224a96 96 0 1 1 192 0 96 96 0 1 1-192 0zM128 485.3C128 411.7 187.7 352 261.3 352h117.3C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z"/></svg><span class="phone-bar-label">Clients</span></span>
+          <span class="phone-bar-divider" aria-hidden="true"></span>
+          <a class="phone-bar-item" href="tel:+14808407595"><svg class="pb-icon pb-phone" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64c0 247.4 200.6 448 448 448 18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3l49.3-40.3c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>480-840-7595</a>
+          <span class="phone-bar-divider" aria-hidden="true"></span>
+          <span class="phone-bar-item"><svg class="pb-icon" viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M64 32C28.7 32 0 60.7 0 96v32h576V96c0-35.3-28.7-64-64-64H64zm512 192H0v192c0 35.3 28.7 64 64 64h448c35.3 0 64-28.7 64-64V224zM112 352h64c8.8 0 16 7.2 16 16s-7.2 16-16 16h-64c-8.8 0-16-7.2-16-16s7.2-16 16-16zm112 16c0-8.8 7.2-16 16-16h128c8.8 0 16 7.2 16 16s-7.2 16-16 16H240c-8.8 0-16-7.2-16-16z"/></svg><span class="phone-bar-label">Account holders &amp; payments</span></span>
+          <a class="phone-bar-item" href="tel:+14808471323"><svg class="pb-icon pb-phone" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64c0 247.4 200.6 448 448 448 18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3l49.3-40.3c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>480-847-1323</a>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <a class="brand" href="../index.html" aria-label="Elite Recovery Group home">
+          <img src="../assets/erg-logo-badge-256.png" alt="Elite Recovery Group">
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="../compliance.html">Compliance</a>
+          <a href="../leadership.html">Leadership</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a class="utility-link" href="../pay-dispute.html">Pay Bill</a>
+          <a class="utility-link" href="https://elite.clientconnectaccess.com/">Client Access</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="button" href="../contact.html">Book recovery review</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="navToggle"
+            aria-expanded="false"
+            aria-controls="mobilePanel"
+            aria-label="Open menu"
+          >
+            <span class="nav-toggle-bars"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-panel" id="mobilePanel">
+        <div class="mobile-panel-inner">
+          <a href="../compliance.html">Compliance</a>
+          <a href="../leadership.html">Leadership</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a class="utility-link" href="../pay-dispute.html">Pay Bill</a>
+          <a class="utility-link" href="https://elite.clientconnectaccess.com/">Client Access</a>
+          <a href="tel:+14808407595">Clients: 480-840-7595</a>
+          <a href="tel:+14808471323">Account holders &amp; payments: 480-847-1323</a>
+          <a class="button" href="../contact.html">Book recovery review</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+
+      <section class="page-intro">
+        <div class="section-inner">
+          <p class="eyebrow">Software guide</p>
+          <h1>Collecting Unpaid Rent with ResMan</h1>
+          <p class="page-intro-lede">
+            ResMan gives property teams a way to set up payment plans for residents who have moved out, but a balance only gets paid if the former resident responds. This guide covers what ResMan does with a former resident's balance, what its API supports for collections, and how to build a file a collector can work.
+          </p>
+          <div class="article-meta">
+            <img class="article-meta-avatar" src="../assets/leadership-shawn-juarez.jpg" alt="">
+            <span><strong>Shawn Juarez</strong>, Managing Director, US Collections and Growth &middot; <a href="https://www.linkedin.com/in/shawn-juarez-21b418338" target="_blank" rel="noopener">LinkedIn</a></span>
+            <span>&middot;</span>
+            <span>Published November 19, 2026</span>
+            <span>&middot;</span>
+            <span>10 min read</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-inner article-body">
+          <aside class="quick-answer">
+            <strong>Quick answer</strong>
+            <p>ResMan's Moveout Collections Module sets up repayment plans for former residents, so you can work a balance in-house first (<a href="https://www.myresman.com/wp-content/uploads/2025/08/6878282448cb29902fe84075_ResMan-Accounting-Feature-Sheet.pdf" target="_blank" rel="noopener">ResMan</a>). It doesn't locate residents who left without a forwarding address. To place a balance, export the former resident ledger, the resident and lease detail, the Write-Off / Uncollectable transaction and the final statement. Its partner API lets a collector pull placed accounts and post payments back, but publishes no recall or status-update endpoint. Post recoveries gross, with the commission as a separate expense.</p>
+          </aside>
+
+          <div class="article-stat-grid">
+            <div class="article-stat-grid-item">
+              <span class="article-stat-grid-number">5M+</span>
+              <span class="article-stat-grid-label">Units across Inhabit, ResMan's parent (company-reported)</span>
+            </div>
+            <div class="article-stat-grid-item">
+              <span class="article-stat-grid-number">2021</span>
+              <span class="article-stat-grid-label">Year ResMan joined Inhabit</span>
+            </div>
+            <div class="article-stat-grid-item">
+              <span class="article-stat-grid-number">4</span>
+              <span class="article-stat-grid-label">Collections-related API functions published</span>
+            </div>
+            <div class="article-stat-grid-item">
+              <span class="article-stat-grid-number">0</span>
+              <span class="article-stat-grid-label">Public endpoints for recalls or status updates</span>
+            </div>
+            <div class="article-stat-grid-item">
+              <span class="article-stat-grid-number">30 days</span>
+              <span class="article-stat-grid-label">Deposit itemization deadline in Texas and Utah</span>
+            </div>
+            <div class="article-stat-grid-item">
+              <span class="article-stat-grid-number">31 days</span>
+              <span class="article-stat-grid-label">Deposit accounting deadline in Oregon</span>
+            </div>
+          </div>
+
+          <h2>How ResMan Handles a Former Resident's Balance</h2>
+          <p>
+            ResMan is the multifamily and affordable housing platform from Inhabit, built in Plano, Texas. For balances left after move-out, the clearest thing ResMan documents publicly is its Moveout Collections Module. Its accounting feature sheet says the module sets up repayment plans for residents who have moved out, over longer timelines, so a property can work collectible debt itself before handing it to an outside agency (<a href="https://www.myresman.com/wp-content/uploads/2025/08/6878282448cb29902fe84075_ResMan-Accounting-Feature-Sheet.pdf" target="_blank" rel="noopener">ResMan accounting feature sheet</a>).
+          </p>
+          <p>
+            ResMan's public material doesn't go further than that. It doesn't publish the move-out reconciliation screens, a deposit disposition workflow, the write-off approval steps or a named "collections" status. We haven't guessed at those. What a ResMan property does at move-out looks like it does on any platform:
+          </p>
+          <ul>
+            <li><strong>Post the final charges.</strong> Unpaid rent, damage, cleaning and fees go on the resident ledger. ResMan Utilities creates a final utility bill in real time when a resident vacates and pushes it to the ledger (<a href="https://www.myresman.com/solutions/utilities/" target="_blank" rel="noopener">ResMan Utilities</a>).</li>
+            <li><strong>Apply the deposit.</strong> Credit the security deposit against allowable charges and refund any remainder. ResMan Payments can send refunds by ACH or printed check (<a href="https://www.myresman.com/solutions/payments/" target="_blank" rel="noopener">ResMan Payments</a>).</li>
+            <li><strong>Decide what happens to the balance.</strong> Put it on a payment plan in the Moveout Collections Module, place it with a collector, or both in sequence.</li>
+            <li><strong>Write off what's uncollectible.</strong> ResMan's partner API lists a "Write-Off / Uncollectable" transaction category, which tells you the write-off lives on the ledger as its own transaction (<a href="https://partners-api-docs.myresman.com/" target="_blank" rel="noopener">ResMan partner API docs</a>).</li>
+          </ul>
+          <p>
+            Your state's deadline applies whatever the software does. Send the deposit itemization within 30 days in Texas and Utah, 14 business days in Arizona and 31 days in Oregon. A balance placed before the itemization goes out is easy to dispute. Our guide to <a href="./security-deposits-and-move-out-charges.html">security deposits and move-out charges</a> covers the deadlines and allowable deductions.
+          </p>
+
+          <h2>The Moveout Collections Module and Its Limits</h2>
+          <p>
+            ResMan's own blog makes the case for working former balances in-house: it describes balances that were "never processed to collections" and argues for tracking the collection status of payment plans (<a href="https://www.myresman.com/blog/resident-debt-relief/" target="_blank" rel="noopener">ResMan blog</a>). That's a fair point. A former resident who calls the office and agrees to a plan should get one, and a plan run on the same ledger keeps the accounting clean.
+          </p>
+          <p>
+            The module has limits, though, and they're the same limits every in-house process has:
+          </p>
+          <ul>
+            <li>It only helps with residents who answer. Most former residents with a balance don't reply to the property, and the module doesn't locate people who left without a forwarding address.</li>
+            <li>Someone on site has to run it. Plans need follow-up when payments stop, and that work competes with leasing and current-resident delinquency.</li>
+            <li>Confirm it's in your package. ResMan doesn't say publicly whether the module comes with every subscription or is an add-on.</li>
+          </ul>
+          <p>
+            A sensible split: give the module a short window, 30 to 60 days after the final statement, for residents who respond. Then place what's left. Our guide on <a href="./when-to-send-unpaid-rent-to-collections.html">when to send unpaid rent to collections</a> explains why recovery drops as a balance ages.
+          </p>
+
+          <h2>ResMan's Delinquency Tools for Current Residents</h2>
+          <p>
+            Most of ResMan's collections features keep current residents paying. That's where its effort shows:
+          </p>
+          <div class="article-table-wrap">
+            <table class="article-table">
+              <caption>ResMan tools that affect delinquency</caption>
+              <thead>
+                <tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Reaches former residents?</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ResMan Payments</td><td>Online and app payments, autopay, mobile wallets, Pay by Bank, digital refunds (<a href="https://www.myresman.com/solutions/payments/" target="_blank" rel="noopener">ResMan</a>)</td><td>No, it serves active accounts</td></tr>
+                <tr><td>Flex</td><td>Lets residents split rent to match their pay schedule (<a href="https://www.myresman.com/blog/4-ways-to-mitigate-risk-of-delinquent-rent-payments/" target="_blank" rel="noopener">ResMan</a>)</td><td>No</td></tr>
+                <tr><td>Resident Portal and App</td><td>Balances, receipts, lease documents and messages to the office (<a href="https://www.myresman.com/solutions/resident-portal/" target="_blank" rel="noopener">ResMan</a>)</td><td>No</td></tr>
+                <tr><td>BoardRoom and reporting</td><td>Delinquency dashboards, scheduled reports and Excel exports (<a href="https://www.myresman.com/solutions/reporting/" target="_blank" rel="noopener">ResMan</a>)</td><td>Reports on them, doesn't contact them</td></tr>
+                <tr><td>Eviction integration</td><td>Starts and tracks eviction cases through an integrated filing partner</td><td>No, it's for possession</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            ResMan recommends automated reminders before rent is due and before it's late. Its public pages don't document an escalating late-notice or demand-letter sequence, and we found no ResMan feature that reports rent payments to the credit bureaus. If credit reporting is part of your recovery plan, it happens through the collector, not ResMan. Our guide to <a href="./reporting-unpaid-rent-to-credit-bureaus.html">reporting unpaid rent to the credit bureaus</a> covers the rules.
+          </p>
+          <p>
+            On AI, ResMan announced Resident AI (a multilingual assistant for resident questions), ReportsPro AI (AI-built reports and dashboards) and Invoice AI at OPTECH 2026 (<a href="https://www.myresman.com/news/resman-by-inhabit-showcases-new-ai-innovations-at-optech-2026/" target="_blank" rel="noopener">ResMan news</a>). None of them is a collections product. ReportsPro AI may help build a delinquency aging view faster, if your package includes it.
+          </p>
+
+          <h2>What the ResMan Partner API Supports</h2>
+          <p>
+            ResMan connects outside vendors through its integration partner program, and its marketplace lists a debt collection category (<a href="https://www.myresman.com/platform/integrations/" target="_blank" rel="noopener">ResMan integrations</a>). Its public API index shows what a collections integration can do:
+          </p>
+          <div class="article-table-wrap">
+            <table class="article-table">
+              <caption>ResMan API functions relevant to collections</caption>
+              <thead>
+                <tr><th scope="col">Function</th><th scope="col">Public endpoint</th><th scope="col">Direction</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Pull accounts placed for collection</td><td>Collections/GetCollectionAccounts3_0</td><td>ResMan to the collector</td></tr>
+                <tr><td>Read the ledger and recurring charges</td><td>MITS/GetResidentTransactions2_0, GetRecurringCharges2_0</td><td>ResMan to the collector</td></tr>
+                <tr><td>Post recovered payments</td><td>MITS/PostResidentTransactions2_0, plus OpenBatch, AddPaymentToBatch and CloseBatch</td><td>Collector to ResMan</td></tr>
+                <tr><td>Pick the right transaction category</td><td>Receivables/GetTransactionCategories</td><td>Both</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Source: <a href="https://api.myresman.com/Home/APIAccess" target="_blank" rel="noopener">ResMan API access index</a>. Every call needs the partner's ID and key plus a ResMan-Account-Id header for the client, and only approved integration partners get access (<a href="https://partners-api-docs.myresman.com/" target="_blank" rel="noopener">ResMan partner API docs</a>).
+          </p>
+          <p>
+            Two gaps matter. The public index shows no endpoint for pushing status updates back to ResMan, and none for recalling an account from a collector. If you use an integration, ask how it handles a recall, a dispute or a resident who pays the property directly. And the field-level contents of a collections account aren't published, so ask what data actually leaves ResMan.
+          </p>
+
+          <h2>The ResMan Export to Send a Collector</h2>
+          <p>
+            You don't need an integration to place a ResMan balance. A collector can work from a standard export, built from three pieces:
+          </p>
+          <div class="article-table-wrap">
+            <table class="article-table">
+              <caption>A ResMan placement packet for one former resident</caption>
+              <thead>
+                <tr><th scope="col">Purpose</th><th scope="col">What to export</th><th scope="col">What it supplies</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Identify and contact</td><td>Resident and lease detail</td><td>Name, unit, lease dates, actual move-out date, forwarding address, phone and email</td></tr>
+                <tr><td>Prove the balance</td><td>Former resident transaction ledger</td><td>Every charge, payment, credit and adjustment, with dates, categories and running balance</td></tr>
+                <tr><td>Show the write-off</td><td>The Write-Off / Uncollectable transaction</td><td>The write-off date and amount</td></tr>
+                <tr><td>Explain the move-out</td><td>Final statement, lease and inspection</td><td>Final charges, deposit applied, balance due and signatures</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Add a one-row summary per account: property, unit, lease ID, move-out date, balance at move-out, charges and credits since move-out, net balance placed, write-off date and amount, and last payment. Then tie it out. The balance at move-out and the balance placed often differ, because final utility bills, damage invoices and reversals post after the resident leaves. The placed balance should equal the move-out balance plus later charges minus later credits and payments.
+          </p>
+          <p>
+            The collector also needs an itemization date for the Regulation F validation notice. The final statement date usually works. Our guide to the <a href="./reg-f-itemization-date.html">Reg F itemization date</a> covers the five options. After placement, flag the account so new charges and direct payments don't post without the collector knowing.
+          </p>
+
+          <div class="knowledge-check" id="rmTie">
+            <strong>ResMan placement tie-out and recovery posting</strong>
+            <p>Check the balance you place, then see how a recovery should post. Nothing you type leaves this page.</p>
+            <label class="tool-field">Ledger balance on the move-out date ($)
+              <input type="number" id="rmMove" min="0" step="0.01" value="2150">
+            </label>
+            <label class="tool-field">Charges posted after move-out, such as final utility or damage invoices ($)
+              <input type="number" id="rmAdd" min="0" step="0.01" value="340">
+            </label>
+            <label class="tool-field">Credits and payments posted after move-out, including the deposit if applied later ($)
+              <input type="number" id="rmCred" min="0" step="0.01" value="500">
+            </label>
+            <label class="tool-field">Amount the collector later recovers ($)
+              <input type="number" id="rmRec" min="0" step="0.01" value="1000">
+            </label>
+            <label class="tool-field">Collector's commission (%)
+              <input type="number" id="rmPct" min="0" max="100" step="0.5" value="30">
+            </label>
+            <div class="tool-out" aria-live="polite">
+              <p id="rmOut1"></p>
+              <p id="rmOut2"></p>
+            </div>
+          </div>
+
+          <h2>Posting Recoveries: Gross, Not Net</h2>
+          <p>
+            Post the full amount the former resident paid to their ledger, and record the collector's commission as a separate expense. If the collector remits net, a clearing entry keeps both visible. Otherwise the ledger shows a balance the resident has already paid, and the commission disappears from the books. Use the right payment category from ResMan's transaction categories so the recovery doesn't land as ordinary rent. Asset managers report recoveries the same way; see <a href="./how-asset-managers-measure-bad-debt-recovery.html">how asset managers measure bad debt recovery</a>.
+          </p>
+
+          <h2>ResMan's Size and Ownership</h2>
+          <p>
+            ResMan joined Inhabit (then Inhabit IQ) in August 2021 (<a href="https://www.myresman.com/news/inhabit-iq-adds-resman-to-its-suite-of-solutions-for-property-managers/" target="_blank" rel="noopener">ResMan</a>). In December 2024, Inhabit took a preferred equity investment from Blackstone Tactical Opportunities and Greater Sum Ventures (<a href="https://greatersumventures.com/case-studies/a-scaled-investment-in-vertical-saas-for-real-estate" target="_blank" rel="noopener">Greater Sum Ventures</a>). Inhabit says its products serve more than 5 million units across residential and short-term rental management (<a href="https://www.prnewswire.com/news-releases/inhabit-launches-new-slate-of-product-features-at-optech-2025-302617408.html" target="_blank" rel="noopener">PR Newswire</a>). That's company-reported and covers all of Inhabit. ResMan doesn't publish its own unit or customer count, and the "3 million units" figure in some software directories isn't from ResMan.
+          </p>
+          <p>
+            ResMan targets mid-market and enterprise multifamily operators, with an affordable housing certification workflow added in 2025 (<a href="https://www.myresman.com/news/inhabit-apartmentalize-2025-announcement/" target="_blank" rel="noopener">ResMan</a>). It's a challenger to the larger platforms rather than a market-share leader. For subsidized units, a former resident's balance has its own rules; see our guide to <a href="./collecting-unpaid-rent-from-section-8-tenants.html">collecting from Section 8 tenants</a>.
+          </p>
+
+          <h2>Placing ResMan Balances With Elite Recovery Group</h2>
+          <p>
+            Elite Recovery Group works from a standard ResMan export: the former resident ledger, the final statement and the lease are enough to start, with no integration to set up. ResMan is built in Plano, and Texas is where we do most of our work; see our <a href="../texas-rent-collection-agency.html">Texas rent collection service</a>. For how ResMan compares with other platforms, see our <a href="./property-management-software-collections.html">property management software comparison</a> and the <a href="./yardi-unpaid-rent-collections.html">Yardi</a>, <a href="./realpage-unpaid-rent-collections.html">RealPage</a>, <a href="./entrata-unpaid-rent-collections.html">Entrata</a>, <a href="./rent-manager-unpaid-rent-collections.html">Rent Manager</a> and <a href="./mri-unpaid-rent-collections.html">MRI</a> guides.
+          </p>
+
+          <aside class="key-takeaways">
+            <strong>Key takeaways</strong>
+            <ul>
+              <li>The Moveout Collections Module puts former residents on payment plans, but only those who respond.</li>
+              <li>ResMan doesn't publish its move-out, deposit or write-off screens; follow your state's deposit deadline whatever the software does.</li>
+              <li>The partner API pulls placed accounts and posts payments back, but shows no public recall or status-update endpoint.</li>
+              <li>You don't need an integration: the former resident ledger, lease detail, write-off transaction and final statement make a full placement file.</li>
+              <li>Tie out the placed balance: move-out balance plus later charges minus later credits.</li>
+              <li>Post recoveries gross to the resident ledger and the commission as a separate expense.</li>
+              <li>ResMan has no credit reporting feature we could find; that happens through the collector.</li>
+            </ul>
+          </aside>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <ul class="faq-list">
+            <li class="faq-item">
+              <details>
+                <summary>Does ResMan have a built-in collection agency?</summary>
+                <p>No. ResMan provides payment plan and ledger tools, and its marketplace lists outside debt collection partners. The collecting itself is done by the property or a third-party collector.</p>
+              </details>
+            </li>
+            <li class="faq-item">
+              <details>
+                <summary>Can ResMan recall an account from a collector automatically?</summary>
+                <p>Not through any public endpoint. ResMan's API index lists no recall or status-update call, so recalls run through the collector's own process. Ask how it works before you place.</p>
+              </details>
+            </li>
+            <li class="faq-item">
+              <details>
+                <summary>Can a ResMan property place a balance without an integration?</summary>
+                <p>Yes. A collector can work from a standard export: the former resident ledger, the resident and lease detail, the write-off transaction and the final move-out statement.</p>
+              </details>
+            </li>
+            <li class="faq-item">
+              <details>
+                <summary>How should a recovered payment post in ResMan?</summary>
+                <p>Post the full amount the former resident paid to their ledger, using the right payment category, and record the commission as a separate expense. If the collector remits net, use a clearing entry so both stay visible.</p>
+              </details>
+            </li>
+            <li class="faq-item">
+              <details>
+                <summary>Does ResMan report rent payments to the credit bureaus?</summary>
+                <p>We found no ResMan feature for credit bureau rent reporting in its 2024 to 2026 product pages or announcements. Reporting a placed balance happens through the collection agency.</p>
+              </details>
+            </li>
+            <li class="faq-item">
+              <details>
+                <summary>Who owns ResMan?</summary>
+                <p>ResMan has been part of Inhabit since August 2021. Inhabit took a preferred equity investment from Blackstone Tactical Opportunities and Greater Sum Ventures in December 2024.</p>
+              </details>
+            </li>
+            <li class="faq-item">
+              <details>
+                <summary>Does ResMan's AI help with collections?</summary>
+                <p>Not directly. Its 2026 AI releases (Resident AI, ReportsPro AI and Invoice AI) cover resident questions, reporting and invoices. ReportsPro AI may speed up delinquency reports.</p>
+              </details>
+            </li>
+            <li class="faq-item">
+              <details>
+                <summary>When should a ResMan balance go to a collector?</summary>
+                <p>Give residents who respond 30 to 60 days on a payment plan after the final statement, then place the rest. Recovery rates fall as balances age.</p>
+              </details>
+            </li>
+          </ul>
+
+          <p class="article-related">
+            Related: <a href="./property-management-software-collections.html">Property Management Software and Collections</a> · <a href="./yardi-unpaid-rent-collections.html">Collecting Unpaid Rent with Yardi</a> · <a href="./mri-unpaid-rent-collections.html">Collecting Unpaid Rent with MRI Software</a> · <a href="./entrata-unpaid-rent-collections.html">Collecting Unpaid Rent with Entrata</a> · <a href="./reg-f-itemization-date.html">Reg F Itemization Date</a> · <a href="../collection-agency-for-property-managers.html">Collection Agency for Property Managers</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="cta" id="contact">
+        <div class="cta-wrap">
+          <div>
+            <h2>Running ResMan?</h2>
+            <p>
+              Book a recovery review with Elite Recovery Group. Send a standard ResMan export and we'll go through your former-resident balances, what's collectible and what to expect on timeline and recovery.
+            </p>
+          </div>
+          <aside class="contact-card" aria-label="Elite Recovery Group contact information">
+            <a class="contact-line" href="tel:+14808407595">480-840-7595</a>
+            <a class="contact-line" href="https://ergroupllc.com">ergroupllc.com</a>
+            <address class="contact-address">1616 E Main St, STE 230<br>Mesa, AZ 85203</address>
+            <div class="contact-person">
+              <strong>Shawn Juarez</strong>
+              <span>Managing Director, US Collections and Growth</span>
+            </div>
+            <div class="contact-person">
+              <strong>Anton Vukic</strong>
+              <span>VP of Global Business Partnerships</span>
+            </div>
+            <a class="button" href="../contact.html#callback">Request a callback</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-wrap">
+        <div class="footer-col">
+          <span class="footer-brand">
+            <img src="../assets/erg-logo-badge-256.png" alt="" aria-hidden="true">
+            Elite Recovery Group, Specialist Property Collections
+          </span>
+          <p class="footer-tagline">Licensed U.S. platform | Global recovery support | FDCPA and Regulation F compliant</p>
+        </div>
+        <nav class="footer-col" aria-label="Footer solutions">
+          <strong class="footer-col-heading">Solutions</strong>
+          <a href="../rental-debt-collection.html">Rental Debt Collection</a>
+          <a href="../collection-agency-for-landlords.html">Collection Agency for Landlords</a>
+          <a href="../unpaid-rent-collection-agency.html">Unpaid Rent Collection Agency</a>
+          <a href="../tenant-collection-agency.html">Tenant Collection Agency</a>
+          <a href="../best-collection-agency-for-unpaid-rent.html">Best Collection Agency for Unpaid Rent</a>
+          <a href="../property-management-collections.html">Property Management Collections</a>
+          <a href="../rental-collection-services.html">Rental Collection Services</a>
+          <a href="../move-out-debt-collection.html">Move-Out Debt Collection</a>
+          <a href="../eviction-cost-recovery.html">Eviction Cost Recovery</a>
+          <a href="../collection-agency-for-property-managers.html">Collection Agency for Property Managers</a>
+          <a href="../collection-agency-for-asset-managers.html">Collection Agency for Asset Managers</a>
+          <a href="../outsource-rent-collections.html">Outsource Rent Collections</a>
+          <a href="../fdcpa-compliant-collection-agency.html">FDCPA Compliant Collection Agency</a>
+        </nav>
+        <nav class="footer-col" aria-label="Footer company">
+          <strong class="footer-col-heading">Company</strong>
+          <a href="../compliance.html">Compliance</a>
+          <a href="../leadership.html">Leadership</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../terms-of-service.html">Terms of Service</a>
+          <a href="../privacy-policy.html">Privacy Policy</a>
+        </nav>
+        <nav class="footer-col" aria-label="Footer account">
+          <strong class="footer-col-heading">Account</strong>
+          <a href="../pay-dispute.html">Pay Bill</a>
+          <a href="https://elite.clientconnectaccess.com/">Client Access</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="../assets/site.js"></script>
+    <script>
+      (function () {
+        var box = document.getElementById('rmTie');
+        if (!box) return;
+        function v(id) { var n = parseFloat(document.getElementById(id).value); return isNaN(n) || n < 0 ? 0 : n; }
+        function m(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function update() {
+          var placed = v('rmMove') + v('rmAdd') - v('rmCred');
+          var rec = v('rmRec'), pct = Math.min(v('rmPct'), 100);
+          var fee = Math.round(rec * pct) / 100;
+          document.getElementById('rmOut1').textContent = placed > 0
+            ? 'Balance to place: ' + m(placed) + '. This should match the former resident ledger to the cent before the file goes out.'
+            : 'No balance to place: credits after move-out cover the move-out balance.';
+          var over = placed > 0 && rec > placed ? ' The recovery is larger than the placed balance; check the file before posting.' : '';
+          document.getElementById('rmOut2').textContent = 'On a ' + m(rec) + ' recovery: credit the resident ledger ' + m(rec) + ', record ' + m(fee) + ' as collection expense, and expect a net deposit of ' + m(rec - fee) + ' if the collector remits net.' + over;
+        }
+        ['rmMove', 'rmAdd', 'rmCred', 'rmRec', 'rmPct'].forEach(function (id) { document.getElementById(id).addEventListener('input', update); });
+        update();
+      })();
+    </script>
+  </body>
+</html>
