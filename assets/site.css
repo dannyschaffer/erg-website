@@ -1840,6 +1840,10 @@ cite {
   gap: 10px;
 }
 
+.footer-col-heading:not(:first-child) {
+  margin-top: 14px;
+}
+
 .footer-col-heading {
   margin-bottom: 4px;
   color: var(--white);
