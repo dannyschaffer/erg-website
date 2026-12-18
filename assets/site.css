@@ -2200,3 +2200,6 @@ cite {
     font-size: 0.875rem;
   }
 }
+
+/* Rows that widgets hide with .is-hidden. !important so it beats per-page rules like `.tool-check label { display: flex }`. */
+.is-hidden { display: none !important; }
